@@ -1,0 +1,84 @@
+rules:
+  - id: "process_created"
+    name: "进程创建"
+    description: "检测进程创建事件"
+    event_ids: [4688]
+    conditions: []
+    severity: "low"
+    tags: ["进程监控"]
+    enabled: true
+
+  - id: "process_created_cmd"
+    name: "命令行进程创建"
+    description: "检测 cmd.exe 或 powershell.exe 进程创建"
+    event_ids: [4688]
+    conditions:
+      - field: "ProcessName"
+        operator: "contains"
+        value: "cmd.exe"
+    severity: "medium"
+    tags: ["进程监控", "命令行"]
+    enabled: true
+
+  - id: "process_created_powershell"
+    name: "PowerShell 进程创建"
+    description: "检测 PowerShell 进程创建,可能表示脚本执行"
+    event_ids: [4688]
+    conditions:
+      - field: "ProcessName"
+        operator: "contains"
+        value: "powershell"
+    severity: "medium"
+    tags: ["进程监控", "PowerShell"]
+    enabled: true
+
+  - id: "process_created_suspicious"
+    name: "可疑进程创建"
+    description: "检测可疑工具进程创建(mimikatz, nc, nmap等)"
+    event_ids: [4688]
+    conditions:
+      - field: "CommandLine"
+        operator: "regex"
+        value: "(mimikatz|nc\\.exe|nmap|netcat|meterpreter)"
+    severity: "critical"
+    tags: ["进程监控", "可疑工具"]
+    enabled: true
+
+  - id: "process_created_encoded"
+    name: "编码命令执行"
+    description: "检测编码的 PowerShell 命令执行"
+    event_ids: [4688]
+    conditions:
+      - field: "CommandLine"
+        operator: "regex"
+        value: "-[eE]ncoded[cC]ommand"
+    severity: "high"
+    tags: ["进程监控", "编码命令"]
+    enabled: true
+
+  - id: "service_installed"
+    name: "服务安装"
+    description: "检测新服务安装事件"
+    event_ids: [7045]
+    conditions: []
+    severity: "high"
+    tags: ["服务监控", "服务安装"]
+    enabled: true
+
+  - id: "scheduled_task_created"
+    name: "计划任务创建"
+    description: "检测计划任务创建事件"
+    event_ids: [4698]
+    conditions: []
+    severity: "high"
+    tags: ["计划任务", "持久化"]
+    enabled: true
+
+  - id: "process_exit"
+    name: "进程退出"
+    description: "检测进程退出事件"
+    event_ids: [4689]
+    conditions: []
+    severity: "low"
+    tags: ["进程监控"]
+    enabled: true

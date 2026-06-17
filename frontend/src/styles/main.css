@@ -1,0 +1,76 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
+  font-size: 14px;
+  color: #303133;
+  background: #f5f7fa;
+}
+
+/* 圆角统一 */
+.el-button,
+.el-input__wrapper,
+.el-card,
+.el-dialog,
+.el-table,
+.el-tag {
+  border-radius: 8px !important;
+}
+
+/* 卡片阴影 */
+.el-card {
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1) !important;
+}
+
+/* 表格样式 */
+.el-table {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.el-table th {
+  background: #f5f7fa !important;
+  font-weight: 600;
+}
+
+/* 按钮样式 */
+.el-button--primary {
+  background: #409eff;
+  border-color: #409eff;
+}
+
+.el-button--primary:hover {
+  background: #66b1ff;
+  border-color: #66b1ff;
+}
+
+/* 标签样式 */
+.el-tag {
+  border-radius: 4px;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}

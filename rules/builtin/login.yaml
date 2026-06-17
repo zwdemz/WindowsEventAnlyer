@@ -1,0 +1,81 @@
+rules:
+  - id: "login_failure"
+    name: "登录失败检测"
+    description: "检测登录失败事件,可能表示暴力破解攻击"
+    event_ids: [4625]
+    conditions: []
+    severity: "medium"
+    tags: ["登录异常", "暴力破解"]
+    enabled: true
+
+  - id: "login_failure_status"
+    name: "登录失败-密码错误"
+    description: "检测密码错误的登录失败事件"
+    event_ids: [4625]
+    conditions:
+      - field: "Status"
+        operator: "equals"
+        value: "0xC000006D"
+    severity: "medium"
+    tags: ["登录异常", "密码错误"]
+    enabled: true
+
+  - id: "login_failure_account_locked"
+    name: "登录失败-账户锁定"
+    description: "检测账户被锁定的登录失败事件"
+    event_ids: [4625]
+    conditions:
+      - field: "Status"
+        operator: "equals"
+        value: "0xC000006A"
+    severity: "high"
+    tags: ["登录异常", "账户锁定"]
+    enabled: true
+
+  - id: "login_success"
+    name: "登录成功"
+    description: "检测登录成功事件"
+    event_ids: [4624]
+    conditions: []
+    severity: "low"
+    tags: ["登录成功"]
+    enabled: true
+
+  - id: "login_success_admin"
+    name: "管理员登录成功"
+    description: "检测管理员账户登录成功事件"
+    event_ids: [4624]
+    conditions:
+      - field: "TargetUserName"
+        operator: "equals"
+        value: "Administrator"
+    severity: "medium"
+    tags: ["登录成功", "管理员"]
+    enabled: true
+
+  - id: "account_created"
+    name: "账户创建"
+    description: "检测新账户创建事件"
+    event_ids: [4720]
+    conditions: []
+    severity: "high"
+    tags: ["账户管理", "账户创建"]
+    enabled: true
+
+  - id: "account_added_to_group"
+    name: "账户加入特权组"
+    description: "检测账户加入管理员或特权组事件"
+    event_ids: [4732, 4728, 4756]
+    conditions: []
+    severity: "high"
+    tags: ["账户管理", "特权组"]
+    enabled: true
+
+  - id: "log_cleared"
+    name: "日志被清除"
+    description: "检测事件日志被清除事件"
+    event_ids: [1102]
+    conditions: []
+    severity: "critical"
+    tags: ["日志安全", "日志清除"]
+    enabled: true

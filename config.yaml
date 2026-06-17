@@ -1,0 +1,21 @@
+server:
+  port: 8080
+  mode: debug
+  uploadDir: ./uploads
+  maxFileSize: 104857600  # 100MB
+
+log:
+  level: info
+  logDir: ./logs
+  maxSize: 100
+  maxBackups: 10
+  maxAge: 30
+
+storage:
+  dataDir: ./data
+  exportDir: ./exports
+
+rules:
+  builtinDir: ./rules/builtin
+  customDir: ./rules/custom
+  autoReload: true
