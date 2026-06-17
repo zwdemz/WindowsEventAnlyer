@@ -5,7 +5,7 @@ frontend/dist/
 frontend/package.json.md5
 
 # Wails / build outputs
-build/bin/
+build/
 *.exe
 *.dll
 *.msi
